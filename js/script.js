@@ -1,3 +1,131 @@
+let plantes =[]
+async function getplantes () {
+const response = await fetch("./plantes.json")
+if(!response.ok){
+    throw new Error (`errore ${response.status}`)
+}
+const data = await response.json()
+plantes = data.plants
+console.log(plantes);
+
+return plantes
+
+}
+async function initialiser() {
+    await getplantes()
+    afficher()
+}
+initialiser()
+
+
+
+const liste = document.getElementById("card-container")
+
+
+
+function afficher () {
+    plantes.forEach((plante) => {
+        const article = document.createElement("article")
+        article.className ="articl"
+        const image = document.createElement("img")
+        image.className ="img"
+        image.src = plante.image
+        
+        const planteName = document.createElement("p")
+        planteName.className ="commun-name"
+        planteName.textContent =plante.name
+        
+        const PlantesNames = document.createElement("div")
+        PlantesNames.className= "plante-names"
+
+        const scientifiqueName = document.createElement("p")
+        scientifiqueName.className ="plante-name"
+        scientifiqueName.textContent = plante.scientificName
+        const planteCategorie = document.createElement("p")
+        planteCategorie.className ="plante-categorie"
+        planteCategorie.textContent = plante.category
+        const stockPrice = document.createElement("div")
+        stockPrice.className = "stock-and-price"
+
+        const plantePrice = document.createElement("p")
+        plantePrice.className ="plante-price"
+        plantePrice.textContent = "Prix" + "  " + plante.price + " DH"
+        const planteStock = document.createElement("p")
+        planteStock.className ="plante-stock"
+        planteStock.textContent = "stock" + " " + plante.quantity
+        const stockCritick = document.createElement("p")
+        stockCritick.className = "stock-critick"
+        stockCritick.textContent = "critick stock"
+        stockCritick.setAttribute("hidden","")
+        if(plante.quantity <= 5){
+            stockCritick.removeAttribute("hidden")
+        }
+        const buttons = document.createElement("div")
+        buttons.className ="buttons"
+        const btnModifier = document.createElement("button")
+        btnModifier.className ="modifier-button"
+        btnModifier.type ="button"
+        btnModifier.textContent ="Modifier"
+        const btnSupprime = document.createElement("button")
+        btnSupprime.className ="supprimer-button"
+        btnSupprime.type ="button"
+        btnSupprime.textContent ="Supprimer"
+
+
+        PlantesNames.append(scientifiqueName,planteCategorie)
+        stockPrice.append(plantePrice,planteStock,stockCritick)
+        buttons.append(btnModifier,btnSupprime)
+        article.append(image,planteName,PlantesNames,stockPrice,buttons)
+        liste.append(article)
+       
+        
+    
+    
+    })
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 const dialog = document.getElementById("dialog")
 const openButton = document.getElementById("open-dialog") 
 const closeButton = document.getElementById("close-dialog")
