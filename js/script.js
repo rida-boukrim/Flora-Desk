@@ -44,6 +44,7 @@ function afficher () {
         const image = document.createElement("img")
         image.className ="img"
         image.src = plante.image
+        image.alt =plante.name
         
         const planteName = document.createElement("p")
         planteName.className ="commun-name"
