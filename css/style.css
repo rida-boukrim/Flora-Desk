@@ -151,6 +151,14 @@ nav .logo{
         font-size: 14px;
     letter-spacing: 3px;
 }
+.class-de-form-ajouter #name-error {
+    color: red;
+    margin-top: 0;
+}
+.class-de-form-ajouter .errore {
+        color: red;
+    margin-top: 0;
+}
 main dialog {
     border: none;
     border-radius: 8px;
