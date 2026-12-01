@@ -56,46 +56,50 @@
         <dialog id="dialog">
 
                     <section class="class-de-form-ajouter">
-            <form action="">
+            <form action="" id="form-ajouter">
                 <p class="title-form">Ajouter une plante</p>
                 <div id="input-container">
                                     <div>
-                    <label for="">nom de plante</label>
-                    <input type="text" placeholder="entrer le nom de votre plante">
+                    <label for="planteName">nom de plante</label>
+                    <input type="text" placeholder="entrer le nom de votre plante" id="planteName">
+                    <p id="name-error"></p>
                 </div>
                         <div>
-                            <label for="">Catégorie</label>
-                            <select name="" id="">
+                            <label for="select-categorie">Catégorie</label>
+                            <select name="" id="select-categorie">
                                 <option value="">zefzS</option>
                             </select>
                         </div>
 
                 <div>
-                    <label for="">Quantité</label>
-                    <input type="text" placeholder="entrer la Quantité devotre plante">
+                    <label for="plante-quantity">Quantité</label>
+                    <input type="text" placeholder="entrer la Quantité devotre plante" id="plante-quantity" >
+                    <p id="quantity-errore" class="errore"></p>
                 </div>
 
                 
 
                 <div>
-                    <label for="">Exposition</label>
-                    <select name="" id="">
+                    <label for="plante-exposition">Exposition</label>
+                    <select name="" id="plante-exposition">
                         <option value="">zefdZ</option>
                     </select>
                 </div>
                 <div>
-                    <label for="">Prix de plante</label>
-                    <input type="text" placeholder="entrer le prix de votre plante">
+                    <label for="plant-price">Prix de plante</label>
+                    <input type="text" placeholder="entrer le prix de votre plante" id="plant-price">
+                    <p id="price-errore" class="errore"></p>
                 </div>
 
                  <div>
-                    <label for="">image</label>
-                    <input type="text" placeholder="https://images.unsplash.com/">
+                    <label for="plant-img">image</label>
+                    <input type="text" placeholder="https://images.unsplash.com/" id="plant-img">
+                    <p id="img-errore" class="errore"></p>
                 </div>
                 </div>
 
 
-                <button class="btn-ajouter" type="submit">Ajouter</button>
+                <button class="btn-ajouter" type="submit" id="button-ajouter">Ajouter</button>
             </form>
 
         </section>

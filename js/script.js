@@ -6,15 +6,14 @@ if(!response.ok){
 }
 const data = await response.json()
 plantes = data.plants
-console.log(plantes);
 
 return plantes
 
 }
 async function initialiser() {
     await getplantes()
-    totaleUnites()
     afficher()
+    totaleUnites()
 }
 initialiser()
 
@@ -27,7 +26,7 @@ const totale = document.getElementById("totale-price")
 
 function totaleUnites () {
     const totalePlantes = plantes.reduce((total, plante) => total + plante.quantity, 0)
-    const valeurStock = plantes.reduce((total, plante) => total + plante.price, 0)
+    const valeurStock = plantes.reduce((total, plante) => total + plante.price * plante.quantity, 0)
     const planteTypes = plantes.reduce((total) => total + 1, 0)
 
    planteNumber.textContent = totalePlantes + " plantes"
@@ -35,15 +34,30 @@ function totaleUnites () {
    referencesPlantes.textContent = planteTypes
 }
 
+const plantNameField = document.getElementById("planteName")
+const planteCategorieField = document.getElementById("select-categorie")
+const quantityPlanteField = document.getElementById("plante-quantity")
+const expositionPlanteField = document.getElementById("plante-exposition")
+const plantePriceField = document.getElementById("plant-price")
+const planteImgFiels = document.getElementById("plant-img")
+const addButton = document.getElementById("button-ajouter")
+const addForm = document.getElementById("form-ajouter")
+const nameErrore = document.getElementById("name-error")
+const quantityErore = document.getElementById("quantity-errore")
+const priceErrore = document.getElementById("price-errore")
+const imgErrore = document.getElementById("img-errore")
+
+const fallbackImage = "./assets/images/image.avif";
 
 const liste = document.getElementById("card-container")
 function afficher () {
+    liste.replaceChildren()
     plantes.forEach((plante) => {
         const article = document.createElement("article")
         article.className ="articl"
         const image = document.createElement("img")
         image.className ="img"
-        image.src = plante.image
+        image.src = plante.image || fallbackImage
         image.alt =plante.name
         
         const planteName = document.createElement("p")
@@ -87,22 +101,90 @@ function afficher () {
         btnSupprime.textContent ="Supprimer"
 
 
+
         PlantesNames.append(scientifiqueName,planteCategorie)
         stockPrice.append(plantePrice,planteStock,stockCritick)
         buttons.append(btnModifier,btnSupprime)
         article.append(image,planteName,PlantesNames,stockPrice,buttons)
         liste.append(article)
-       
-        
-    
     
     })
 }
+function ajouter () {
+    const nouvelle = {
+        id:plantes.length + 1,
+        name:plantNameField.value,
+        category:planteCategorieField.value,
+        exposition:expositionPlanteField.value,
+        quantity: Number(quantityPlanteField.value),
+        price:plantePriceField.value,
+        image:planteImgFiels.value
+    }
+    plantes.unshift(nouvelle)
+    console.log(nouvelle);
+    
+}
+
+addForm.addEventListener("submit",(e) => {
+    e.preventDefault()
+    if(plantNameField.value === "" ){
+nameErrore.textContent ="champ required"
+
+    }
+    if(quantityPlanteField.value === "" ){
+quantityErore.textContent ="champ required"
+
+    }
+    if(plantePriceField.value === "" ){
+priceErrore.textContent ="champ required"
+        return
+    }
+imgErrore.textContent =""
+
+        ajouter()
+        totaleUnites()
+        afficher() 
 
 
+    addForm.reset() 
 
 
+})
+plantNameField.addEventListener("input",() => {
+    nameErrore.textContent =""
+     if(!/^[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ' -]{1,49}$/.test(plantNameField.value)){
+        
+         nameErrore.textContent = " le nom doit contenir uniquement des letres (2 minimume)"
+         return
+    }else {
+        
+nameErrore.textContent = ""
+    }
+})
+quantityPlanteField.addEventListener("input" , () =>{
+quantityErore.textContent =""
+    if(!/^\d{1,5}$/.test(quantityPlanteField.value)){
+        quantityErore.textContent ="La quantité doit contenir uniquement des chiffres (5 maximum) "
+    } else {
+        quantityErore.textContent =""
+    }
+})
+plantePriceField.addEventListener("input" , () =>{
+priceErrore.textContent =""
+    if(!/^\d{1,5}$/.test(plantePriceField.value)){
+        priceErrore.textContent ="Entrez uniquement des chiffres (5 maximum) "
+    } else {
+       priceErrore.textContent =""
+    }
+})
 
+planteImgFiels.addEventListener("input",() => {
+    if(!/^https:\/\/\S{12,}$/.test(planteImgFiels.value)){
+        imgErrore.textContent ="entrer a valide url"
+    } else {
+        imgErrore.textContent =""
+    }
+})
 
 
 
