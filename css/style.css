@@ -212,7 +212,7 @@ width: 35%;
 .card-container{
     margin-inline: 8px;
 }
-.card-container article {
+.card-container .articl {
     background-color: white;
     border: 1px solid gray ;
     border-radius: 8px;
@@ -224,7 +224,7 @@ width: 35%;
     font-weight: bold;
     font-size: 18px;
 }
-.card-container img {
+.card-container .img {
     width: 100%;
     border-radius: 6px 6px 0 0;
     height: 220px;
@@ -239,6 +239,7 @@ width: 35%;
 }
 .card-container .plante-names .plante-categorie {
     margin-top: 9px;
+   
 }
 .card-container .stock-and-price {
     display: flex;
@@ -304,7 +305,9 @@ width: 35%;
         display: grid;
         grid-template-columns: 1fr 1fr;
     }
-
+.card-container .plante-names .plante-categorie {
+    font-size: 18px;
+}
 
     .meteo-section {
         width: 48%;
@@ -437,6 +440,9 @@ main #open-dialog {
     font-size: 19px;
 }
 .card-container .stock-and-price .stock-critick {
+    font-size: 18px;
+}
+.card-container .plante-names .plante-categorie {
     font-size: 18px;
 }
 
