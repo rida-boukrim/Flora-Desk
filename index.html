@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>FloraDesk</title>
 
     <link
   rel="stylesheet"
@@ -50,23 +50,33 @@
                 <p class="rain-percentage"><i class="fa-solid fa-droplet"></i> 0 mm</p>
             </div>
         </section>
-        <section class="class-de-form-ajouter">
+
+            <button id="open-dialog">Ajouter une plantes</button>
+
+        <dialog id="dialog">
+
+                    <section class="class-de-form-ajouter">
             <form action="">
                 <p class="title-form">Ajouter une plante</p>
-                <div>
+                <div id="input-container">
+                                    <div>
                     <label for="">nom de plante</label>
                     <input type="text" placeholder="entrer le nom de votre plante">
                 </div>
-                <div>
-                    <label for="">Catégorie</label>
-                    <select name="" id="">
-                        <option value="">zefzS</option>
-                    </select>
-                </div>
+                        <div>
+                            <label for="">Catégorie</label>
+                            <select name="" id="">
+                                <option value="">zefzS</option>
+                            </select>
+                        </div>
+
                 <div>
                     <label for="">Quantité</label>
                     <input type="text" placeholder="entrer la Quantité devotre plante">
                 </div>
+
+                
+
                 <div>
                     <label for="">Exposition</label>
                     <select name="" id="">
@@ -77,14 +87,21 @@
                     <label for="">Prix de plante</label>
                     <input type="text" placeholder="entrer le prix de votre plante">
                 </div>
+
                  <div>
                     <label for="">image</label>
                     <input type="text" placeholder="https://images.unsplash.com/">
                 </div>
+                </div>
+
+
                 <button class="btn-ajouter" type="submit">Ajouter</button>
             </form>
 
         </section>
+        <button id="close-dialog">close</button>
+        </dialog>
+
       <section class="filtration-section">
         <div>
             <label for="search">rechercher plante</label>
@@ -154,9 +171,27 @@
             </div>
 
         </article>
+        <article>
+            <img src="assets/images/photo-1515586000433-45406d8e6662.avif" alt="">
+            <p class="commun-name">plante name</p>
+            <div class="plante-names">
+                <p class="plante-name">Mentha spicata . </p>
+                <p class="plante-categorie"> Aromatique</p>
+            </div>
+            <div class="stock-and-price">
+                <p class="plante-price">Prix : 15dh</p>
+                <p class="plante-stock">Stock 8</p>
+                <p class="stock-critick">Stock critique</p>
+            </div>
+            <div class="buttons">
+                <button class="modifier-button">Modifier</button>
+                <button class="supprimer-button">Supprimer</button>
+            </div>
+
+        </article>
       </section>
 
     </main>
-    
+    <script src="js/script.js"></script>
 </body>
 </html>

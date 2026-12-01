@@ -116,12 +116,6 @@ nav .logo{
 
 .class-de-form-ajouter {
     background-color: white;
-    margin-inline: 8px;
-    border: 1px solid #e6dfd0;
-    border-radius: 12px;
-    padding-left: 18px;
-    padding-right: 14px;
-    margin-bottom: 8px;
 
 }
 
@@ -156,6 +150,43 @@ nav .logo{
     border-radius: 8px;
         font-size: 14px;
     letter-spacing: 3px;
+}
+main dialog {
+    border: none;
+    border-radius: 8px;
+    width: 100%;
+}
+main dialog::backdrop {
+    backdrop-filter: blur(6px);
+    background-color: rgba(0, 0, 0, 0.35);
+
+}
+main #open-dialog {
+        background-color: #1F5A43;
+    padding: 10px;
+
+    color: white;
+    margin-top: 8px;
+    margin-bottom: 8px;
+    border: 1px solid green;
+    border-radius: 8px;
+        font-size: 14px;
+    letter-spacing: 3px;
+    margin-left: 15%;
+    
+}
+main #close-dialog {
+        background-color: #1F5A43;
+    padding: 10px;
+width: 35%;
+    color: white;
+    margin-top: 8px;
+    margin-bottom: 8px;
+    border: 1px solid green;
+    border-radius: 8px;
+        font-size: 14px;
+    letter-spacing: 3px;
+    
 }
 
 .filtration-section {
@@ -252,4 +283,170 @@ nav .logo{
      color: red;
      background-color: white;
          letter-spacing: 2px;
+}
+
+
+/* seperatore */
+@media (min-width: 768px){
+
+    .head-section .statique .references{
+        font-size: 18px;
+    }
+    .head-section .statique .type-nbr {
+        font-size: 25px;
+    }
+
+    .meteo-section .title-section {
+        font-size: 19px;
+    }
+
+    .head-section {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+
+    .meteo-section {
+        width: 48%;
+    }
+.meteo-section .wind-speed {
+    padding-right: 65px;
+    font-size: 17px;
+}
+    
+.meteo-section .rain-percentage {
+    padding-right: 65px;
+        font-size: 17px;
+
+}
+
+
+.class-de-form-ajouter form #input-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+}
+
+.filtration-section label {
+    font-size: 17px;
+}
+
+main #open-dialog {
+    margin-left: 2px;
+}
+.filtration-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+    margin-left: 0px;
+}
+
+.card-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+.card-container .plante-names .plante-name {
+    font-size: 18px;
+}
+.card-container .stock-and-price .plante-price {
+    font-size: 18px;
+}
+.card-container .stock-and-price .plante-stock {
+    font-size: 18px;
+}
+.card-container .stock-and-price .stock-critick {
+    font-size: 17px;
+}
+
+.card-container .commun-name {
+    font-size: 19px;
+    letter-spacing: 2px;
+}
+
+
+}
+
+
+@media (min-width: 1024px){
+
+    .head-section .statique .references{
+        font-size: 19px;
+    }
+    .head-section .statique .type-nbr {
+        font-size: 26px;
+    }
+
+    .meteo-section .title-section {
+        font-size: 20px;
+    }
+
+    .head-section {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr ;
+    }
+
+
+    .meteo-section {
+        width: 48%;
+    }
+.meteo-section .wind-speed {
+    padding-right: 68px;
+    font-size: 18px;
+}
+    
+.meteo-section .rain-percentage {
+    padding-right: 68px;
+        font-size: 18px;
+
+}
+
+.class-de-form-ajouter form #input-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 7px;
+}
+
+
+.filtration-section label {
+    font-size: 18px;
+}
+
+main #open-dialog {
+    margin-left: 2px;
+}
+.filtration-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+    margin-left: 0px;
+}
+
+.card-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+}
+.card-container .plante-names .plante-name {
+    font-size: 19px;
+}
+.card-container .stock-and-price .plante-price {
+    font-size: 19px;
+}
+.card-container .stock-and-price .plante-stock {
+    font-size: 19px;
+}
+.card-container .stock-and-price .stock-critick {
+    font-size: 18px;
+}
+
+.card-container .commun-name {
+    font-size: 20px;
+    letter-spacing: 3px;
+}
+
+
+
+
+
 }
