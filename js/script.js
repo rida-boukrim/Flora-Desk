@@ -13,16 +13,30 @@ return plantes
 }
 async function initialiser() {
     await getplantes()
+    totaleUnites()
     afficher()
 }
 initialiser()
 
 
 
+
+const referencesPlantes = document.getElementById("references")
+const planteNumber = document.getElementById("totale-plantes")
+const totale = document.getElementById("totale-price")
+
+function totaleUnites () {
+    const totalePlantes = plantes.reduce((total, plante) => total + plante.quantity, 0)
+    const valeurStock = plantes.reduce((total, plante) => total + plante.price, 0)
+    const planteTypes = plantes.reduce((total) => total + 1, 0)
+
+   planteNumber.textContent = totalePlantes + " plantes"
+   totale.textContent = valeurStock +  " DH"
+   referencesPlantes.textContent = planteTypes
+}
+
+
 const liste = document.getElementById("card-container")
-
-
-
 function afficher () {
     plantes.forEach((plante) => {
         const article = document.createElement("article")
