@@ -1,130 +1,149 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>FloraDesk</title>
 
     <link
-  rel="stylesheet"
-  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
-/>
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+    />
 
-
-    <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
     <main>
-        <nav>
-            <p class="logo">FloraDesk</p>
-        </nav>
-        <section class="head-section">
-            <div class="statique">
-                <p class="references">Références</p>
-                <p class="type-nbr" id="references">12</p>
+      <nav>
+        <p class="logo">FloraDesk</p>
+      </nav>
+      <section class="head-section">
+        <div class="statique">
+          <p class="references">Références</p>
+          <p class="type-nbr" id="references">12</p>
+        </div>
+        <div class="statique">
+          <p class="references">Unités en stock</p>
+          <p class="type-nbr" id="totale-plantes">186</p>
+        </div>
+        <div class="statique">
+          <p class="references">Valeur du stock</p>
+          <p class="type-nbr" id="totale-price">11240</p>
+        </div>
+        <div class="statique" id="critick">
+          <p class="references">nomber des plantes en stock critick</p>
+          <p class="type-nbr" id="plante-stock-critick">4563</p>
+        </div>
+      </section>
+      <section class="meteo-section">
+        <div class="ville-rechercher">
+          <p class="title-section">Météo de la ferme</p>
+
+          <input
+            type="text"
+            name=""
+            id="recherch"
+            placeholder="entrer votre ville"
+          />
+        </div>
+        <div class="meteo-state">
+          <i class="fa-solid fa-sun"></i>
+          <p class="temperateur-degre">24 °C</p>
+        </div>
+        <div class="container">
+          <p class="wind-speed"><i class="fa-solid fa-wind"></i>14 km/h</p>
+          <p class="rain-percentage">
+            <i class="fa-solid fa-droplet"></i> 0 mm
+          </p>
+        </div>
+      </section>
+
+      <button id="open-dialog">Ajouter une plantes</button>
+
+      <dialog id="dialog">
+        <section class="class-de-form-ajouter">
+          <form action="" id="form-ajouter">
+            <p class="title-form" id="title-form">Ajouter une plante</p>
+            <div id="input-container">
+              <div>
+                <label for="planteName">nom de plante</label>
+                <input
+                  type="text"
+                  placeholder="entrer le nom de votre plante"
+                  id="planteName"
+                />
+                <p id="name-error"></p>
+              </div>
+              <div>
+                <label for="select-categorie">Catégorie</label>
+                <select name="" id="select-categorie">
+                  
+                </select>
+              </div>
+
+              <div>
+                <label for="plante-quantity">Quantité</label>
+                <input
+                  type="text"
+                  placeholder="entrer la Quantité devotre plante"
+                  id="plante-quantity"
+                />
+                <p id="quantity-errore" class="errore"></p>
+              </div>
+
+              <div>
+                <label for="plante-exposition">Exposition</label>
+                <select name="" id="plante-exposition">
+                 
+                </select>
+              </div>
+              <div>
+                <label for="plant-price">Prix de plante</label>
+                <input
+                  type="text"
+                  placeholder="entrer le prix de votre plante"
+                  id="plant-price"
+                />
+                <p id="price-errore" class="errore"></p>
+              </div>
+
+              <div>
+                <label for="plant-img">image</label>
+                <input
+                  type="text"
+                  placeholder="https://images.unsplash.com/"
+                  id="plant-img"
+                />
+                <p id="img-errore" class="errore"></p>
+              </div>
             </div>
-            <div class="statique">
-                <p class="references">Unités en stock</p>
-                <p class="type-nbr" id="totale-plantes">186</p>
-            </div>
-            <div class="statique">
-                <p class="references">Valeur du stock</p>
-                <p class="type-nbr" id="totale-price">11240</p>
-            </div>
-        </section>
-        <section class="meteo-section">
-            <div class="ville-rechercher">
 
-                <p class="title-section">Météo de la ferme</p>
-               
-                    
-                    <input type="text" name="" id="recherch" placeholder="entrer votre ville">
-              
-            </div>
-            <div class="meteo-state">
-                <i class="fa-solid fa-sun"></i>
-                <p class="temperateur-degre">24 °C</p>
-            </div>
-            <div class="container">
-                <p class="wind-speed"><i class="fa-solid fa-wind"></i>14 km/h</p>
-                <p class="rain-percentage"><i class="fa-solid fa-droplet"></i> 0 mm</p>
-            </div>
-        </section>
-
-            <button id="open-dialog">Ajouter une plantes</button>
-
-        <dialog id="dialog">
-
-                    <section class="class-de-form-ajouter">
-            <form action="" id="form-ajouter">
-                <p class="title-form">Ajouter une plante</p>
-                <div id="input-container">
-                                    <div>
-                    <label for="planteName">nom de plante</label>
-                    <input type="text" placeholder="entrer le nom de votre plante" id="planteName">
-                    <p id="name-error"></p>
-                </div>
-                        <div>
-                            <label for="select-categorie">Catégorie</label>
-                            <select name="" id="select-categorie">
-                                <option value="">zefzS</option>
-                            </select>
-                        </div>
-
-                <div>
-                    <label for="plante-quantity">Quantité</label>
-                    <input type="text" placeholder="entrer la Quantité devotre plante" id="plante-quantity" >
-                    <p id="quantity-errore" class="errore"></p>
-                </div>
-
-                
-
-                <div>
-                    <label for="plante-exposition">Exposition</label>
-                    <select name="" id="plante-exposition">
-                        <option value="">zefdZ</option>
-                    </select>
-                </div>
-                <div>
-                    <label for="plant-price">Prix de plante</label>
-                    <input type="text" placeholder="entrer le prix de votre plante" id="plant-price">
-                    <p id="price-errore" class="errore"></p>
-                </div>
-
-                 <div>
-                    <label for="plant-img">image</label>
-                    <input type="text" placeholder="https://images.unsplash.com/" id="plant-img">
-                    <p id="img-errore" class="errore"></p>
-                </div>
-                </div>
-
-
-                <button class="btn-ajouter" type="submit" id="button-ajouter">Ajouter</button>
-            </form>
-
+            <button class="btn-ajouter" type="submit" id="button-ajouter">
+              Ajouter
+            </button>
+          </form>
         </section>
         <button id="close-dialog">close</button>
-        </dialog>
+      </dialog>
 
       <section class="filtration-section">
         <div>
-            <label for="search">rechercher plante</label>
-            <input type="text" name="" id="search" placeholder="recherchh ">
+          <label for="search">rechercher plante</label>
+          <input type="text" name="" id="search" placeholder="recherchh " />
         </div>
         <div>
-            <label for="filter-categorie">filtrer par categorie des plantes</label>
-            <select name="" id="filter-categorie">
-                <option value="">reda</option>
-                <option value="">reda</option>
-                <option value="">reda</option>
-            </select>
+          <label for="filter-categorie"
+            >filtrer par categorie des plantes</label
+          >
+          <select name="" id="filter-categorie">
+            <option value="">reda</option>
+            <option value="">reda</option>
+            <option value="">reda</option>
+          </select>
         </div>
       </section>
-      <section class="card-container" id="card-container">
-
-      </section>
-
+      <section class="card-container" id="card-container"></section>
     </main>
     <script src="js/script.js"></script>
-</body>
+  </body>
 </html>
