@@ -27,11 +27,13 @@ const totale = document.getElementById("totale-price")
 function totaleUnites () {
     const totalePlantes = plantes.reduce((total, plante) => total + plante.quantity, 0)
     const valeurStock = plantes.reduce((total, plante) => total + plante.price * plante.quantity, 0)
-    const planteTypes = plantes.reduce((total) => total + 1, 0)
+    const plantetypes = plantes.filter(elm => elm.quantity > 0).length
+    
+    
 
    planteNumber.textContent = totalePlantes + " plantes"
    totale.textContent = valeurStock +  " DH"
-   referencesPlantes.textContent = planteTypes
+   referencesPlantes.textContent =plantetypes
 }
 
 const plantNameField = document.getElementById("planteName")
@@ -47,7 +49,7 @@ const quantityErore = document.getElementById("quantity-errore")
 const priceErrore = document.getElementById("price-errore")
 const imgErrore = document.getElementById("img-errore")
 
-const fallbackImage = "./assets/images/image.avif";
+const imagee = "./assets/images/imagee.jpg";
 
 const liste = document.getElementById("card-container")
 function afficher () {
@@ -57,7 +59,7 @@ function afficher () {
         article.className ="articl"
         const image = document.createElement("img")
         image.className ="img"
-        image.src = plante.image || fallbackImage
+        image.src = plante.image || imagee
         image.alt =plante.name
         
         const planteName = document.createElement("p")
@@ -99,7 +101,20 @@ function afficher () {
         btnSupprime.className ="supprimer-button"
         btnSupprime.type ="button"
         btnSupprime.textContent ="Supprimer"
+ 
+        btnSupprime.addEventListener("click",()=>{
+                   if(confirm (`Supprime ${plante.name}`)){
 
+                     plantes = plantes.filter((elem) =>  elem.id !== plante.id )
+                   console.log(plante.id);
+           afficher()
+           totaleUnites()
+                    }else{
+                        return
+                    }
+
+        })
+  
 
 
         PlantesNames.append(scientifiqueName,planteCategorie)
@@ -230,5 +245,8 @@ openButton.addEventListener("click", () =>  {
     dialog.showModal()
 })
 closeButton.addEventListener("click",()=> {
+    nameErrore.textContent = ""
+    quantityErore.textContent =""
+    priceErrore.textContent =""
     dialog.close()
 })
