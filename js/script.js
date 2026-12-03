@@ -11,7 +11,7 @@ async function getplantes() {
 }
 async function initialiser() {
   await getplantes();
-  afficher();
+  afficher(plantes);
   totaleUnites();
   getCategories();
 }
@@ -49,6 +49,10 @@ const planteImgFiels = document.getElementById("plant-img");
 const addButton = document.getElementById("button-ajouter");
 const addForm = document.getElementById("form-ajouter");
 const formTitle = document.getElementById("title-form");
+const search = document.getElementById("search")
+const filtrage = document.getElementById("filter-categorie")
+const triage = document.getElementById("trie-par")
+
 
 const nameErrore = document.getElementById("name-error");
 const quantityErore = document.getElementById("quantity-errore");
@@ -83,9 +87,9 @@ function getCategories() {
 const liste = document.getElementById("card-container");
 
 let idModification = null;
-function afficher() {
+function afficher(data) {
   liste.replaceChildren();
-  plantes.forEach((plante) => {
+ data.forEach((plante) => {
     const article = document.createElement("article");
     article.className = "articl";
     const image = document.createElement("img");
@@ -153,12 +157,10 @@ function afficher() {
     btnSupprime.addEventListener("click", () => {
       if (confirm(`Supprime ${plante.name}`)) {
         plantes = plantes.filter((elem) => elem.id !== plante.id);
-        console.log(plante.id);
-        afficher();
+        afficher(plantes);
         totaleUnites();
-      } else {
-        return;
       }
+
     });
 
     PlantesNames.append(scientifiqueName, planteCategorie);
@@ -218,7 +220,7 @@ addForm.addEventListener("submit", (e) => {
   }
 
   totaleUnites();
-  afficher();
+  afficher(plantes);
   dialog.close();
 
   addForm.reset();
@@ -267,6 +269,54 @@ planteImgFiels.addEventListener("input", () => {
     
   }
 });
+
+function triePar () {
+    plantes.sort((a,b) => {
+        if(triage.value == "prixdecroisant"){
+
+            return a.price -b.price
+
+        }else if (triage.value == "prixcroisant"){
+            return b.price - a.price
+        }else if(triage.value == "quantitydecroisant"){
+            return a.quantity - b.quantity
+        }else if(triage.value == "quantitycroisant"){
+            return b.quantity - a.quantity 
+        }else if(triage.value == "atoz"){
+            return a.name.localeCompare(b.name);
+        }else if(triage.value == "ztoa"){
+            return b.name.localeCompare(a.name);
+        }
+        
+
+
+    })
+    afficher(plantes)
+}
+function filration () {
+    let recherch = search.value.toLowerCase()
+    let filtrageCategorie = filtrage.value
+let copy = plantes.filter((plante )=> {
+   let searching = plante.name.toLowerCase().includes(recherch) ||
+     plante.scientificName.toLowerCase().includes(recherch)
+     
+ let categories = plante.category == "" || plante.category === (filtrageCategorie)
+
+ 
+return searching && categories
+
+})
+triePar()
+afficher(copy)
+if(filtrageCategorie == "all"){
+    afficher(plantes)
+}
+
+}
+search.addEventListener("input", filration)
+filtrage.addEventListener("change",filration)
+triage.addEventListener("change", filration)
+
 
 const dialog = document.getElementById("dialog");
 const openButton = document.getElementById("open-dialog");
