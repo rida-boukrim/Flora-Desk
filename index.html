@@ -20,41 +20,69 @@
       <section class="head-section">
         <div class="statique">
           <p class="references">Références</p>
-          <p class="type-nbr" id="references">12</p>
+          <p class="type-nbr" id="references"></p>
         </div>
         <div class="statique">
           <p class="references">Unités en stock</p>
-          <p class="type-nbr" id="totale-plantes">186</p>
+          <p class="type-nbr" id="totale-plantes"></p>
         </div>
         <div class="statique">
           <p class="references">Valeur du stock</p>
-          <p class="type-nbr" id="totale-price">11240</p>
+          <p class="type-nbr" id="totale-price"></p>
         </div>
         <div class="statique" id="critick">
           <p class="references">nomber des plantes en stock critick</p>
-          <p class="type-nbr" id="plante-stock-critick">4563</p>
+          <p class="type-nbr" id="plante-stock-critick"></p>
         </div>
       </section>
       <section class="meteo-section">
         <div class="ville-rechercher">
-          <p class="title-section">Météo de la ferme</p>
+          <p class="title-section">Météo de Pépinière</p>
 
-          <input
+  
+        </div>
+        <div class="meteo-rechercheee">
+           <input
             type="text"
             name=""
             id="recherch"
             placeholder="entrer votre ville"
           />
+           <button id="button-meteo">Recherch</button>
+
         </div>
+        <div id="chargement-en-cours">
+          <i class="fa-solid fa-hourglass fa-spin"></i>
+          <p  >chargement en cours ...</p>
+        </div>
+        
+         <p id="city-undefined" hidden>Ville Introuvable</p>
+                  <p id="introuvable" hidden>entrer une ville pou rechercher</p>
+        <div id="medeo-donne">
         <div class="meteo-state">
           <i class="fa-solid fa-sun"></i>
-          <p class="temperateur-degre">24 °C</p>
+          <p class="temperateur-degre" id="heat">24 °C</p>
         </div>
-        <div class="container">
-          <p class="wind-speed"><i class="fa-solid fa-wind"></i>14 km/h</p>
-          <p class="rain-percentage">
-            <i class="fa-solid fa-droplet"></i> 0 mm
-          </p>
+        <div class="container" >
+          <p class="wind-speed"><i class="fa-solid fa-wind"></i> <span  id="wind"></span></p>
+          <p class="rain-percentage" > <i class="fa-solid fa-droplet"></i>  <span id="rain"></span></p>
+          
+        </div>
+
+        </div>
+        <div id="connection-problem" hidden>
+          
+          <i class="fa-solid fa-triangle-exclamation fa-beat"></i>
+          <p>connection probleme try to check you intrnet </p>
+        </div>
+
+
+        <div>
+          <p id="ville-corespandant"></p>
+          <div>
+            <p id="conseille" ></p>
+
+          </div>
         </div>
       </section>
 
@@ -125,8 +153,8 @@
         </section>
         <button id="close-dialog">close</button>
       </dialog>
-
-      <section class="filtration-section">
+<form action="" id="reset">
+        <section class="filtration-section">
         <div>
           <label for="search">rechercher plante</label>
           <input type="text" name="" id="search" placeholder="recherchh " />
@@ -147,7 +175,6 @@
         <div>
             <label for="">Trie Par</label>
                       <select name="" id="trie-par">
-                        <option value="trie">trie par </option>
             <option value="atoz">A → Z</option>
             <option value="ztoa">Z → A</option>
             <option value="prixdecroisant">Prix Decroisant</option>
@@ -156,8 +183,19 @@
             <option value="quantitycroisant">Quantity Croisant</option>
           </select>
         </div>
+        <div>
+          <label for="reinitialiser">réinitialiser</label>
+          <button type="reset" id="button-reset" >réinitialiser</button>
+        </div>
       </section>
-      <section class="card-container" id="card-container"></section>
+</form>
+
+      <section class="card-container" id="card-container">
+      </section>
+      <div id="list-vide" hidden>
+        <i class="fa-solid fa-plant-wilt fa-beat-fade"></i>
+        <p  >Aucune plantes trouvés</p>
+      </div>
     </main>
     <script src="js/script.js"></script>
   </body>
