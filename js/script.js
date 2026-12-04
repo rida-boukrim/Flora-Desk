@@ -207,7 +207,7 @@ addForm.addEventListener("submit", (e) => {
   imgErrore.textContent = "";
 
   if (idModification != null) {
-    const planteModifier = plantes.find((p) => p.id === idModification);
+    const planteModifier = copy.find((p) => p.id === idModification);
 
     if (planteModifier) {
       planteModifier.category = planteCategorieField.value;
@@ -226,7 +226,7 @@ addForm.addEventListener("submit", (e) => {
   }
 
   totaleUnites();
-  afficher(plantes);
+  afficher(copy);
   dialog.close();
 
   addForm.reset();
@@ -276,7 +276,11 @@ planteImgFiels.addEventListener("input", () => {
 });
 const videErrore = document.getElementById("list-vide");
 function triePar() {
-  plantes.sort((a, b) => {
+  if (triage.value === "original") {
+  afficher(copy);
+  return;
+}
+  copy.sort((a, b) => {
     if (triage.value == "prixdecroisant") {
       return a.price - b.price;
     } else if (triage.value == "prixcroisant") {
@@ -291,12 +295,13 @@ function triePar() {
       return b.name.localeCompare(a.name);
     }
   });
-  afficher(plantes);
+  afficher(copy);
 }
+  let copy = []
 function filration() {
   let recherch = search.value.toLowerCase();
   let filtrageCategorie = filtrage.value;
-  let copy = plantes.filter((plante) => {
+   copy = plantes.filter((plante) => {
     let searching =
       plante.name.toLowerCase().includes(recherch) ||
       plante.scientificName.toLowerCase().includes(recherch);
@@ -427,6 +432,7 @@ console.log("from errore2");
     internetErrore.removeAttribute("hidden")
       currentCity.style.visibility = "hidden";
       loadMessage.setAttribute("hidden","")
+      conseille.setAttribute("hidden","")
     
     
   }
@@ -448,9 +454,11 @@ btn.addEventListener("click", () => {
     currentCity.style.visibility = "hidden";
 
     getVille(villeRechercher.value);
-
+internetErrore.setAttribute("hidden","")
+meteoDonne.removeAttribute("hidden")
     villeIntrouvable.setAttribute("hidden", "");
     cityUndefined.setAttribute("hidden", "");
+    
 
   }
 });
