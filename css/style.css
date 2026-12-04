@@ -56,15 +56,69 @@ nav .logo{
     align-items: center;
     justify-content: space-between;
  }
-.meteo-section .ville-rechercher input {
+.meteo-section  input {
     
          padding: 8px;
     border-radius: 7px;
     outline: none;
     border: 1px solid gray;
-    width: 50%;
-    background-color: #7B9268;
+    width: 80%;
+    background-color: #c8c8c8;
     color: black;
+    margin-bottom: 15px;
+}
+.meteo-section #connection-problem {
+    text-align: center;
+    
+}
+.meteo-section #connection-problem i {
+   
+font-size: 40px;
+color: red;
+}
+.meteo-section #connection-problem p {
+    font-size: 20px;
+}
+.meteo-section #introuvable {
+        color: red;
+    margin-top: -13px;
+
+}
+.meteo-section #city-undefined {
+        color: red;
+    margin-top: -13px;
+
+}
+.meteo-section #chargement-en-cours p {
+        text-align: center;
+    font-size: 20px;
+    margin-top: 6px;
+}
+.meteo-section #chargement-en-cours i {
+    text-align: center;
+    margin-left: 41%;
+    margin-bottom: 0px;
+    font-size: 22px;
+}
+.meteo-section #weather-loading {
+    color: #1f5a43;
+    margin-top: -13px;
+    font-weight: bold;
+}
+.meteo-section .meteo-rechercheee {
+    display: flex;
+    gap: 7px;
+
+}
+.meteo-section .meteo-rechercheee #button-meteo {
+    background-color: #5dc35d;
+    width: fit-content;
+    padding: 7px;
+    border-radius: 12px;
+    color: white;
+    outline: none;
+    border: 1px solid green;
+    height: 33px;
 }
 .meteo-section .ville-rechercher input::placeholder {
     color: black;
@@ -112,6 +166,10 @@ nav .logo{
     padding-right: 35px;
     border-radius: 8px;
 }
+.meteo-section #icone-chargement {
+    text-align: center;
+}
+   
 
 
 .class-de-form-ajouter {
@@ -224,6 +282,12 @@ width: 35%;
     border: 1px solid gray ;
     border-radius: 8px;
 }
+ form .filtration-section  #button-reset {
+        width: 100%;
+    padding: 10px;
+    border: 1px solid gray;
+    border-radius: 8px;
+}
 .card-container{
     margin-inline: 8px;
 }
@@ -243,6 +307,14 @@ width: 35%;
     width: 100%;
     border-radius: 6px 6px 0 0;
     height: 220px;
+}
+main #list-vide {
+    margin-top: 15px;
+        font-size: 29px;
+    text-align: center;
+}
+main #list-vide p {
+    margin-top: 1px;
 }
 
 .card-container .plante-names .plante-name  {
@@ -329,11 +401,14 @@ width: 35%;
 }
 
     .meteo-section {
-        width: 48%;
+        width: 98%;
     }
 .meteo-section .wind-speed {
     padding-right: 65px;
     font-size: 17px;
+}
+.meteo-section #icone-chargement {
+    text-align: center;
 }
     
 .meteo-section .rain-percentage {
@@ -422,6 +497,10 @@ main #open-dialog {
         font-size: 18px;
 
 }
+.meteo-section #icone-chargement {
+    text-align: center;
+}
+   
 
 .class-de-form-ajouter form #input-container {
     display: grid;
