@@ -26,6 +26,7 @@ const planteNumber = document.getElementById("totale-plantes");
 const totale = document.getElementById("totale-price");
 const criticaleStock = document.getElementById("plante-stock-critick");
 
+
 function totaleUnites() {
   const totalePlantes = plantes.reduce(
     (total, plante) => total + plante.quantity,
@@ -190,7 +191,9 @@ function ajouter() {
 }
 
 addForm.addEventListener("submit", (e) => {
+
   e.preventDefault();
+
   if (plantNameField.value === "") {
     nameErrore.textContent = "champ required";
     plantNameField.style.border = "1px solid red";
@@ -205,9 +208,17 @@ addForm.addEventListener("submit", (e) => {
     return;
   }
   imgErrore.textContent = "";
-
+if (
+  !/^[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ' -]{1,49}$/.test(plantNameField.value) ||
+  !/^\d{1,5}$/.test(quantityPlanteField.value) ||
+  !/^\d{1,5}$/.test(plantePriceField.value) ||
+  (planteImgFiels.value !== "" &&
+    !/^https:\/\/\S{35,}$/.test(planteImgFiels.value))
+) {
+  return;
+}
   if (idModification != null) {
-    const planteModifier = copy.find((p) => p.id === idModification);
+    const planteModifier = plantes.find((p) => p.id === idModification);
 
     if (planteModifier) {
       planteModifier.category = planteCategorieField.value;
@@ -226,12 +237,17 @@ addForm.addEventListener("submit", (e) => {
   }
 
   totaleUnites();
-  afficher(copy);
+  afficher(plantes);
   dialog.close();
 
   addForm.reset();
+
+
+
+  
 });
-plantNameField.addEventListener("input", () => {
+function validation () {
+  plantNameField.addEventListener("input", () => {
   nameErrore.textContent = "";
   if (!/^[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ' -]{1,49}$/.test(plantNameField.value)) {
     nameErrore.textContent =
@@ -274,6 +290,9 @@ planteImgFiels.addEventListener("input", () => {
     planteImgFiels.style.border = "1px solid #8a998d";
   }
 });
+}
+validation()
+
 const videErrore = document.getElementById("list-vide");
 function triePar() {
   if (triage.value === "original") {
@@ -282,9 +301,9 @@ function triePar() {
 }
   copy.sort((a, b) => {
     if (triage.value == "prixdecroisant") {
-      return a.price - b.price;
-    } else if (triage.value == "prixcroisant") {
       return b.price - a.price;
+    } else if (triage.value == "prixcroisant") {
+      return a.price - b.price;
     } else if (triage.value == "quantitydecroisant") {
       return a.quantity - b.quantity;
     } else if (triage.value == "quantitycroisant") {
@@ -322,6 +341,9 @@ function filration() {
 search.addEventListener("input", filration);
 filtrage.addEventListener("change", filration);
 triage.addEventListener("change", filration);
+formReset.addEventListener("submit", (event) => {
+  event.preventDefault();
+});
 btnReset.addEventListener("click",()=> {
 formReset.reset()
 afficher(plantes)
@@ -362,12 +384,12 @@ const meteoDonne = document.getElementById("medeo-donne");
 const cityUndefined = document.getElementById("city-undefined");
 const loadMessage = document.getElementById("chargement-en-cours");
 const conseille = document.getElementById("conseille")
-const frezing = document.getElementById("froid")
 const internetErrore = document.getElementById("connection-problem")
+const wetherIcon = document.getElementById("wether-icon")
 let temperaturee;
 let windSpeede;
 let presipitation;
-let ville;
+
 
 async function getVille(city = "Safi") {
   try {
@@ -414,13 +436,20 @@ async function getWeather(latitude, longitude) {
   temperaturee = data.current.temperature_2m;
   if(temperaturee <= 10){
     conseille.textContent ="Froid : protéger les plantes sensibles et réduire l'arrosage." 
+    wetherIcon.className = "fa-regular fa-snowflake "
+    wetherIcon.style.color =("#B3CBE5")
+wetherIcon.style.fontSize = "40px";
     
   }else if(temperaturee <= 25){
     console.log("bien");
+    wetherIcon.className = "fa-solid fa-cloud-sun "
+    wetherIcon.style.color =("#bfe3f2")
     
       conseille.textContent ="Conditions idéales : arrosage habituel."
   }else {
     conseille.textContent ="Forte chaleur : arroser tôt le matin ou le soir et surveiller l'hydratation."
+    wetherIcon.className = "fa-solid fa-sun"
+    wetherIcon.style.color =("#FBBF24")
   }
   presipitation = data.current.precipitation;
   windSpeede = data.current.wind_speed_10m;
@@ -462,3 +491,4 @@ meteoDonne.removeAttribute("hidden")
 
   }
 });
+
