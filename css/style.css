@@ -41,7 +41,7 @@ nav .logo{
 
 }
 .meteo-section {
-    background-color: #9CB687;
+    background-color: #185D8C;
     margin-inline: 8px;
     border: 1px solid #818180;
     border-radius: 12px;
@@ -111,14 +111,15 @@ color: red;
 
 }
 .meteo-section .meteo-rechercheee #button-meteo {
-    background-color: #5dc35d;
+    background-color: #FBBF24;
     width: fit-content;
     padding: 7px;
     border-radius: 12px;
-    color: white;
+    color: #412402;
     outline: none;
     border: 1px solid green;
     height: 33px;
+    font-weight: bold;
 }
 .meteo-section .ville-rechercher input::placeholder {
     color: black;
@@ -137,7 +138,7 @@ color: red;
     font-size: 35px;
 }
 .meteo-section .temperateur-degre {
-    color: #1f5a43;
+    color: #FFFFFF;
         
     font-size: 18px;
     font-weight: bold;
@@ -153,18 +154,28 @@ color: red;
 .meteo-section   .wind-speed {
    
     font-size: 14px;
-    background-color: #7B9268;
+    background-color: #3F79A0;
     padding: 8px;
     padding-right: 30px;
     border-radius: 8px;
+    color: #FFF7E6;
+} 
+#conseille {
+    color: #FFF7E6;
+}
+#ville-corespandant {
+    color: #FFF7E6;
+    font-weight: bold;
+
 }
 .meteo-section .rain-percentage {
     
     font-size: 14px;
-        background-color: #7B9268;
+        background-color: #3F79A0;
     padding: 8px;
     padding-right: 35px;
     border-radius: 8px;
+    color: #FFF7E6;
 }
 .meteo-section #icone-chargement {
     text-align: center;
@@ -237,6 +248,7 @@ main dialog::backdrop {
 main #open-dialog {
         background-color: #1F5A43;
     padding: 10px;
+
 
     color: white;
     margin-top: 8px;
@@ -390,6 +402,8 @@ main #list-vide p {
 
     .meteo-section .title-section {
         font-size: 19px;
+        color: #FFF7E6;
+        font-weight: bold;
     }
 
     .head-section {
@@ -485,7 +499,8 @@ main #open-dialog {
 
 
     .meteo-section {
-        width: 48%;
+            margin-inline: 8%;
+    width: 85%;
     }
 .meteo-section .wind-speed {
     padding-right: 68px;
@@ -514,7 +529,7 @@ main #open-dialog {
 }
 
 main #open-dialog {
-    margin-left: 2px;
+ margin-left: 78px;
 }
 .filtration-section {
     display: grid;
@@ -548,9 +563,57 @@ main #open-dialog {
     font-size: 20px;
     letter-spacing: 3px;
 }
+}
 
 
+.footer {
+  background-color: #17402f;   /* nfs lon dyal l-header */
+  color: #e6f4f7;
+  text-align: center;
+  padding: 24px 16px;
+  margin-top: 32px;
+}
+
+.footer p {
+  margin: 0;
+}
+
+.footer-titre {
+  font-size: 18px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.footer-texte {
+  margin-top: 4px;
+  font-size: 14px;
+}
+
+.footer-copy {
+  margin-top: 12px;
+  font-size: 13px;
+  opacity: 0.8;
+}
+@media (min-width: 1440px) {
+    .card-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 8px;
+}
+
+.filtration-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 5px;
+    margin-left: 0px;
+}
 
 
-
+main #open-dialog {
+ margin-left: 117px;
+}
+    .head-section {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr 1fr;
+    }
 }
