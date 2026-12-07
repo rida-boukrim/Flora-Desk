@@ -60,7 +60,7 @@
                   <p id="introuvable" hidden>entrer une ville pou rechercher</p>
         <div id="medeo-donne">
         <div class="meteo-state">
-          <i class="fa-solid fa-sun"></i>
+          <i id="wether-icon"></i>
           <p class="temperateur-degre" id="heat">24 °C</p>
         </div>
         <div class="container" >
@@ -89,8 +89,8 @@
       <button id="open-dialog">Ajouter une plantes</button>
 
       <dialog id="dialog">
-        <section class="class-de-form-ajouter">
-          <form action="" id="form-ajouter">
+        <section class="class-de-form-ajouter"  >
+          <form action="" id="form-ajouter" aria-label="forme ajouter une plante">
             <p class="title-form" id="title-form">Ajouter une plante</p>
             <div id="input-container">
               <div>
@@ -153,7 +153,7 @@
         </section>
         <button id="close-dialog">close</button>
       </dialog>
-<form action="" id="reset">
+<form action="" id="reset" aria-label="form de recherch et de filtration">
         <section class="filtration-section">
         <div>
           <label for="search">rechercher plante</label>
@@ -198,6 +198,12 @@
         <p  >Aucune plantes trouvés</p>
       </div>
     </main>
+    <footer class="footer">
+  <p class="footer-titre">FloraDesk</p>
+  <p class="footer-texte">Gestion de pépinière et météo agricole</p>
+  <p class="footer-copy">&copy; 2026 FloraDesk ·</p>
+</footer>
     <script src="js/script.js"></script>
   </body>
+
 </html>
