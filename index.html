@@ -38,50 +38,46 @@
       <section class="meteo-section">
         <div class="ville-rechercher">
           <p class="title-section">Météo de Pépinière</p>
-
-  
         </div>
         <div class="meteo-rechercheee">
-           <input
+          <input
             type="text"
             name=""
             id="recherch"
             placeholder="entrer votre ville"
           />
-           <button id="button-meteo">Recherch</button>
-
+          <button id="button-meteo">Recherch</button>
         </div>
         <div id="chargement-en-cours">
           <i class="fa-solid fa-hourglass fa-spin"></i>
-          <p  >chargement en cours ...</p>
-        </div>
-        
-         <p id="city-undefined" hidden>Ville Introuvable</p>
-                  <p id="introuvable" hidden>entrer une ville pou rechercher</p>
-        <div id="medeo-donne">
-        <div class="meteo-state">
-          <i id="wether-icon"></i>
-          <p class="temperateur-degre" id="heat">24 °C</p>
-        </div>
-        <div class="container" >
-          <p class="wind-speed"><i class="fa-solid fa-wind"></i> <span  id="wind"></span></p>
-          <p class="rain-percentage" > <i class="fa-solid fa-droplet"></i>  <span id="rain"></span></p>
-          
+          <p>chargement en cours ...</p>
         </div>
 
+        <p id="city-undefined" hidden>Ville Introuvable</p>
+        <p id="introuvable" hidden>entrer une ville pou rechercher</p>
+        <div id="medeo-donne">
+          <div class="meteo-state">
+            <i id="wether-icon"></i>
+            <p class="temperateur-degre" id="heat">24 °C</p>
+          </div>
+          <div class="container">
+            <p class="wind-speed">
+              <i class="fa-solid fa-wind"></i> <span id="wind"></span>
+            </p>
+            <p class="rain-percentage">
+              <i class="fa-solid fa-droplet"></i> <span id="rain"></span>
+            </p>
+          </div>
         </div>
         <div id="connection-problem" hidden>
-          
           <i class="fa-solid fa-triangle-exclamation fa-beat"></i>
-          <p>connection probleme try to check you intrnet </p>
+          <p>connection probleme try to check you intrnet</p>
         </div>
-
 
         <div>
           <p id="ville-corespandant"></p>
           <div>
-            <p id="conseille" ></p>
-
+            <p id="conseille"></p>
           </div>
         </div>
       </section>
@@ -89,8 +85,12 @@
       <button id="open-dialog">Ajouter une plantes</button>
 
       <dialog id="dialog">
-        <section class="class-de-form-ajouter"  >
-          <form action="" id="form-ajouter" aria-label="forme ajouter une plante">
+        <section class="class-de-form-ajouter">
+          <form
+            action=""
+            id="form-ajouter"
+            aria-label="forme ajouter une plante"
+          >
             <p class="title-form" id="title-form">Ajouter une plante</p>
             <div id="input-container">
               <div>
@@ -104,9 +104,7 @@
               </div>
               <div>
                 <label for="select-categorie">Catégorie</label>
-                <select name="" id="select-categorie">
-                  
-                </select>
+                <select name="" id="select-categorie"></select>
               </div>
 
               <div>
@@ -121,9 +119,7 @@
 
               <div>
                 <label for="plante-exposition">Exposition</label>
-                <select name="" id="plante-exposition">
-                 
-                </select>
+                <select name="" id="plante-exposition"></select>
               </div>
               <div>
                 <label for="plant-price">Prix de plante</label>
@@ -153,57 +149,55 @@
         </section>
         <button id="close-dialog">close</button>
       </dialog>
-<form action="" id="reset" aria-label="form de recherch et de filtration">
+      <form action="" id="reset" aria-label="form de recherch et de filtration">
         <section class="filtration-section">
-        <div>
-          <label for="search">rechercher plante</label>
-          <input type="text" name="" id="search" placeholder="recherchh " />
-        </div>
-        <div>
-          <label for="filter-categorie"
-            >filtrer par categorie des plantes</label
-          >
-          <select name="" id="filter-categorie">
-            <option value="all">tous les plantes</option>
-                    <option value="Aromatique">Aromatique</option>
-                    <option value="Plante d'intérieur">Plante d'intérieur</option>
-                    <option value="Arbre fruitier">Arbre fruitier</option>
-                    <option value="Succulente">Succulente</option>
-                    <option value="Plante ornementale">Plante ornementale</option>
-          </select>
-        </div>
-        <div>
+          <div>
+            <label for="search">rechercher plante</label>
+            <input type="text" name="" id="search" placeholder="recherchh " />
+          </div>
+          <div>
+            <label for="filter-categorie"
+              >filtrer par categorie des plantes</label
+            >
+            <select name="" id="filter-categorie">
+              <option value="all">tous les plantes</option>
+              <option value="Aromatique">Aromatique</option>
+              <option value="Plante d'intérieur">Plante d'intérieur</option>
+              <option value="Arbre fruitier">Arbre fruitier</option>
+              <option value="Succulente">Succulente</option>
+              <option value="Plante ornementale">Plante ornementale</option>
+            </select>
+          </div>
+          <div>
             <label for="">Trie Par</label>
-                      <select name="" id="trie-par">
-            <option value="original" selected>Ordre original</option>
-                        <option value="atoz">A → Z</option>
-            <option value="ztoa">Z → A</option>
-            <option value="prixdecroisant">Prix Decroisant</option>
-            <option value="prixcroisant">Prix Croisant</option>
-            <option value="quantitydecroisant">Quantity Decroisant</option>
-            <option value="quantitycroisant">Quantity Croisant</option>
-          </select>
-        </div>
-        <div>
-          <label for="reinitialiser">réinitialiser</label>
-          <button type="reset" id="button-reset" >réinitialiser</button>
-        </div>
-      </section>
-</form>
+            <select name="" id="trie-par">
+              <option value="original" selected>Ordre original</option>
+              <option value="atoz">A → Z</option>
+              <option value="ztoa">Z → A</option>
+              <option value="prixdecroisant">Prix Decroisant</option>
+              <option value="prixcroisant">Prix Croisant</option>
+              <option value="quantitydecroisant">Quantity Decroisant</option>
+              <option value="quantitycroisant">Quantity Croisant</option>
+            </select>
+          </div>
+          <div>
+            <label for="reinitialiser">réinitialiser</label>
+            <button type="reset" id="button-reset">réinitialiser</button>
+          </div>
+        </section>
+      </form>
 
-      <section class="card-container" id="card-container">
-      </section>
+      <section class="card-container" id="card-container"></section>
       <div id="list-vide" hidden>
         <i class="fa-solid fa-plant-wilt fa-beat-fade"></i>
-        <p  >Aucune plantes trouvés</p>
+        <p>Aucune plantes trouvés</p>
       </div>
     </main>
     <footer class="footer">
-  <p class="footer-titre">FloraDesk</p>
-  <p class="footer-texte">Gestion de pépinière et météo agricole</p>
-  <p class="footer-copy">&copy; 2026 FloraDesk ·</p>
-</footer>
+      <p class="footer-titre">FloraDesk</p>
+      <p class="footer-texte">Gestion de pépinière et météo agricole</p>
+      <p class="footer-copy">&copy 2026 FloraDesk ·</p>
+    </footer>
     <script src="js/script.js"></script>
   </body>
-
 </html>
