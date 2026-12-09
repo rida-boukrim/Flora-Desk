@@ -32,14 +32,9 @@ Flora-Desk/
 └── README.md
 ## Captures d'écran
 
-Desktop	Tablette	Mobile
-
-Desktop	Tablette	Mobile
-
-
 
 ## Organisation du travail
 Git : une branche par fonctionnalité, fusionnée dans main via Pull Request, avec des commits conventionnels (feat:, fix:, style:, docs:).
-Agile : 8 user stories suivies sur Jira (espace Flora-Desk), réparties en 3 sprints.
+Agile : 8 user stories suivies sur Jira (espace Flora-Desk)
 ## live Demo
  https://rida-boukrim.github.io/Flora-Desk/
